@@ -2,4 +2,4 @@ from app import app
 
 @app.route('/')
 def home():
-    return "Hello world!"
+    return "Nattakit says 'Hello world!'"
