@@ -1,0 +1,52 @@
+<!-- Nattakit Wichasaway(Biw)
+    680510671
+    sec001 -->
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>jQuery.getJSON demo</title>
+    <script src="https://code.jquery.com/jquery-3.5.0.js"></script>
+</head>
+<body>
+  <h1>Chiang Mai AQI</h1>
+
+  <div id="current-section">
+    <h2>current</h2>
+  </div>
+
+  <div id="next-section">
+    <h2>next_hr</h2>
+  </div>
+
+  <script>
+    (function () {
+      $.getJSON("api/weather", function (data) {
+        let items = [];
+        $.each(data, function (key, val) {
+          items.push("<li>" + key + ": " + val + "</li>");
+        });
+
+        $("<ul/>", {
+          "class": "my-new-list",
+          html: items.join("")
+        }).appendTo("#current-section");
+      });
+
+      $.getJSON("api/weather2", function (data) {
+        let items = [];
+        $.each(data, function (key, val) {
+          items.push("<li>" + key + ": " + val + "</li>");
+        });
+
+        $("<ul/>", {
+          "class": "my-new-list",
+          html: items.join("")
+        }).appendTo("#next-section");
+      });
+    })();
+  </script>
+
+</body>
+</html>
