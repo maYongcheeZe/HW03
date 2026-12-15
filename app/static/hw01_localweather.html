@@ -1,48 +1,50 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>jQuery.getJSON demo</title>
-    <script src="https://code.jquery.com/jquery-3.5.0.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precipitation Calendar - Hat Yai</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/hw03.css') }}">
 </head>
 <body>
-  <h1>Chiang Mai AQI</h1>
+  <h2>Precipitation Calendar - Hat Yai</h2>
 
-  <div id="current-section">
-    <h2>current</h2>
-  </div>
+  {% set nov_n = 30 %}
+  {% set total = day|length %}
+  {% set months = [
+    ('NOV 2025', 0, nov_n),
+    ('DEC 2025', nov_n, total)
+  ] %}
+  {% set max_rows = [nov_n, total - nov_n]|max %}
 
-  <div id="next-section">
-    <h2>next_hr</h2>
-  </div>
-
-  <script>
-    (function () {
-      $.getJSON("api/weather", function (data) {
-        let items = [];
-        $.each(data, function (key, val) {
-          items.push("<li>" + key + ": " + val + "</li>");
-        });
-
-        $("<ul/>", {
-          "class": "my-new-list",
-          html: items.join("")
-        }).appendTo("#current-section");
-      });
-
-      $.getJSON("api/weather2", function (data) {
-        let items = [];
-        $.each(data, function (key, val) {
-          items.push("<li>" + key + ": " + val + "</li>");
-        });
-
-        $("<ul/>", {
-          "class": "my-new-list",
-          html: items.join("")
-        }).appendTo("#next-section");
-      });
-    })();
-  </script>
-
+  <table>
+    <thead>
+      <tr>
+        {% for name, start, end in months %}
+          <th>{{ name }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in range(max_rows) %}
+      <tr>
+        {% for name, start, end in months %}
+          {% set idx = start + i %}
+          {% if idx < end %}
+            {% set wd = day[idx][3:]|upper %}
+            <td class="{{ 'weekend' if wd in ['SAT', 'SUN'] }}">
+              <div class="cell-content">
+                <span>{{ day[idx][:2] }} {{ day[idx][3:5]|title }}</span>
+                <span>{{ prec_sum[idx] }}</span>
+              </div>
+            </td>
+          {% else %}
+            <td>&nbsp;</td>
+          {% endif %}
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
 </body>
 </html>

@@ -85,6 +85,22 @@ def hw03_prcp():
     # generate trend arrows
     # assign weekend class
     # organize by month (columns)
-    month = ["NOV 2025", "DEC 2025"]
-    
-    return render_template('lab03/hw03_prcp.html', day=day, prec_sum=prec_sum, month=month)
+    x = []
+    for d, p in zip(day, prec_sum):
+        part = p.split(" ", 1)
+        if len(part) == 2:
+            arrow, prcp = part
+        else:
+            arrow, prcp = "", part[0]
+
+        x.append({
+            "day": d[:2] + " " + d[3:5].title(),  
+            "weekend": d[3:].upper() in ("SAT", "SUN"),
+            "arrow": arrow,
+            "prcp": prcp,
+        })
+
+    nov = x[:30]
+    dec = x[30:]
+
+    return render_template('lab03/hw03_prcp.html', nov=nov, dec=dec)
