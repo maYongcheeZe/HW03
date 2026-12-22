@@ -1,3 +1,20 @@
+.my-card {
+   background-color: #dad8d8;
+   border: 1px solid #a1a0a0;
+   border-radius: 5px;
+   margin: 30px;
+}
+.title {
+   padding: 15px;
+}
+
+.main {
+   padding: 15px;
+   text-align: center;
+}
+.day-value {
+   font-weight: bold;
+}
 .icon-good {
    background-image: url('../ico/good.png');
    background-size: contain; 
@@ -9,29 +26,102 @@
    padding-bottom: 60%; /* Maintains aspect ratio */
    margin: auto; 
 }
+.icon-moderate {
+   background-image: url('../ico/moderate.png');
+   background-size: contain; 
+   background-repeat: no-repeat;
+   background-position: center center;
+   display: inline-block; 
+   width: 90%; 
+   height: 0; 
+   padding-bottom: 60%; /* Maintains aspect ratio */
+   margin: auto; 
+}
+.icon-unhealthy-sensitive {
+   background-image: url('../ico/unhealthy-sensitive.png');
+   background-size: contain; 
+   background-repeat: no-repeat;
+   background-position: center center;
+   display: inline-block; 
+   width: 90%; 
+   height: 0; 
+   padding-bottom: 60%; /* Maintains aspect ratio */
+   margin: auto; 
+}
+.icon-unhealthy{
+   background-image: url('../ico/unhealthy.png');
+   background-size: contain; 
+   background-repeat: no-repeat;
+   background-position: center center;
+   display: inline-block; 
+   width: 90%; 
+   height: 0; 
+   padding-bottom: 60%; /* Maintains aspect ratio */
+   margin: auto; 
 
+}.icon-very-unhealthy{
+   background-image: url('../ico/very-unhealthy.png');
+   background-size: contain; 
+   background-repeat: no-repeat;
+   background-position: center center;
+   display: inline-block; 
+   width: 90%; 
+   height: 0; 
+   padding-bottom: 60%; /* Maintains aspect ratio */
+   margin: auto; 
+}
 
-nav {
-  padding-top: 10px;
-  padding-left: 20px;
+.icon-hazardous{
+   background-image: url('../ico/hazardous.png');
+   background-size: contain; 
+   background-repeat: no-repeat;
+   background-position: center center;
+   display: inline-block; 
+   width: 90%; 
+   height: 0; 
+   padding-bottom: 60%; /* Maintains aspect ratio */
+   margin: auto; 
+}
+
+.icon-sample-badge{
+   background-image: url('../ico/sample-badge.png');
+   background-size: contain; 
+   background-repeat: no-repeat;
+   background-position: center center;
+   display: inline-block; 
+   width: 90%; 
+   height: 0; 
+   padding-bottom: 60%; /* Maintains aspect ratio */
+   margin: auto; 
+}
+
+.forecast {
+   padding: 15px;
+}
+.value {
+   border-radius: 5px;
+   text-align: center;
+   font-weight: bold;
 }
 
 .good {
    background-color: #00E400;
 }
 .moderate {
-   background-color: /* TODO */;
+   background-color: #FFFF00;
 }
 .unhealthy-sensitive {
-   background-color: /* TODO */;
+   background-color: #FF7E00;
 }
 .unhealthy {
-   background-color: /* TODO */;
+   background-color: #FF0000;
+   color: white;
 }
 .very-unhealthy {
-   background-color: /* TODO */;
+   background-color: #8F3F97;
+   color: white;
 }
 .hazardous {
-   background-color: /* TODO */;
+   background-color: #7E0023;
+   color: white;
 }
-
